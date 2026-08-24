@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Techfest - An Aetherial Renaissance | 3D</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@900&display=swap');
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#05070a;color:white;overflow-x:hidden; font-family:sans-serif}
+canvas{position:fixed;top:0;left:0;width:100%;height:100%;z-index:0}
+.navbar{position:fixed;top:0;width:100%;display:flex;justify-content:center;gap:40px;padding:20px;z-index:10; background:linear-gradient(to bottom, black, transparent); font-size:12px; letter-spacing:2px}
+.left-nav{position:fixed;left:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:30px;z-index:10; text-align:center; font-size:10px; opacity:0.7}
+.right-nav{position:fixed;right:30px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:20px;z-index:10}
+.center{position:relative;z-index:5;height:100vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}
+.logo{font-family:'Cinzel Decorative';font-size:5vw; text-shadow:0 0 20px cyan; line-height:1}
+.scroll{position:absolute;bottom:40px;animation:bounce 2s infinite; font-size:10px; letter-spacing:4px}
+@keyframes bounce{0%,100%{transform:translateY(0)}50%{transform:translateY(10px)}}
+</style>
+</head>
+<body>
+<canvas id="c"></canvas>
+<div class="navbar"><span>ACCOMMODATION</span><span style="color:gold">WORKSHOPS</span><span>COMPETITIONS</span><span>IGNITE</span></div>
+<div class="left-nav"><div>⌂<br>Home</div><div>🗓<br>Events</div><div>☎<br>Contact Us</div><div>👥<br>About Us</div></div>
+<div class="right-nav"><span>📷</span><span>𝕏</span><span>in</span><span>f</span><span>▶</span><span>💬</span></div>
+
+<div class="center">
+<p style="letter-spacing:5px; font-size:12px">IIT Bombay's</p>
+<div class="logo">Techfest<br><span style="font-size:14px; font-family:sans-serif; letter-spacing:3px">16th - 18th DECEMBER &nbsp; 30th EDITION<br>Asia's Largest Science & Technology Festival<br>AN AETHERIAL RENAISSANCE</span></div>
+<div class="scroll">SCROLL<br>|</div>
+</div>
+
+<section style="position:relative;z-index:5;min-height:100vh; padding:100px; background:rgba(0,0,0,0.8)">
+<h2 style="font-family:'Cinzel Decorative'">ABOUT THE FEST - 3D EXPERIENCE</h2>
+<p style="margin-top:20px; max-width:600px; line-height:1.8; font-size:14px">This is a 3D interactive rebuild of Techfest website with Three.js. Scroll to see the Cyborg core rotating. Built for Techfest CA Task 2 - Build in 3D.</p>
+</section>
+
+<script>
+const scene=new THREE.Scene(); const camera=new THREE.PerspectiveCamera(75,innerWidth/innerHeight,0.1,1000);
+const renderer=new THREE.WebGLRenderer({canvas:document.getElementById('c'),alpha:true,antialias:true});
+renderer.setSize(innerWidth,innerHeight); camera.position.set(0,2,15);
+const geo=new THREE.IcosahedronGeometry(5,1); const mat=new THREE.MeshStandardMaterial({color:0x00ffff,wireframe:true});
+const mesh=new THREE.Mesh(geo,mat); scene.add(mesh);
+const light=new THREE.DirectionalLight(0xffffff,1); light.position.set(5,5,5); scene.add(light);
+function anim(){requestAnimationFrame(anim); mesh.rotation.y+=0.005; mesh.rotation.x+=0.002; renderer.render(scene,camera)} anim();
+window.addEventListener('scroll',()=>{mesh.rotation.y+=0.05; mesh.scale.set(1+scrollY*0.0005,1+scrollY*0.0005,1+scrollY*0.0005)})
+</script>
+</body>
+</html>
